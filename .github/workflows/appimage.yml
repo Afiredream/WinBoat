@@ -4,7 +4,7 @@ permissions:
 on:
     push:
         branches:
-            - main
+            - 定制
         tags:
             - "v*"
     workflow_dispatch:
