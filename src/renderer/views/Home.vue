@@ -26,10 +26,10 @@
                         <Icon class="size-7" icon="material-symbols:api"></Icon>
                         <p class="!my-0 font-semibold text-lg">
                             WinBoat Guest API -
-                            {{ winboat.isOnline.value ? "Online" : "Offline" }}
+                            {{ winboat.isOnline.value ? "在线" : "离线" }}
                             <a
                                 v-if="!winboat.isOnline.value"
-                                title="Get Help"
+                                title="获取帮助"
                                 href="https://rentry.org/winboat_guest_server_borked"
                                 @click="openAnchorLink"
                                 class="text-red-400 hover:text-red-500 hover:underline inline-flex translate-y-1 transition"
@@ -76,7 +76,7 @@
             <!-- Buttons -->
             <div v-if="!winboat.containerActionLoading.value" class="flex flex-row items-center gap-5 text-gray-200/80">
                 <button
-                    title="Start"
+                    title="启动"
                     class="generic-hover"
                     v-if="
                         winboat.containerStatus.value === ContainerStatus.EXITED ||
@@ -89,7 +89,7 @@
                     <Icon class="w-20 h-20 text-green-300" icon="mingcute:play-fill"></Icon>
                 </button>
                 <button
-                    title="Stop"
+                    title="停止"
                     class="generic-hover"
                     v-if="winboat.containerStatus.value === ContainerStatus.RUNNING"
                     @click="winboat.stopContainer()"
@@ -97,7 +97,7 @@
                     <Icon class="w-20 h-20 text-red-300" icon="mingcute:stop-fill"></Icon>
                 </button>
                 <button
-                    title="Restart"
+                    title="重启"
                     class="generic-hover"
                     v-if="winboat.containerStatus.value === ContainerStatus.RUNNING"
                     @click="winboat.restartContainer()"
@@ -106,7 +106,7 @@
                 </button>
 
                 <button
-                    title="Pause / Unpause"
+                    title="暂停 / 继续"
                     class="generic-hover"
                     v-if="
                         winboat.containerStatus.value === ContainerStatus.RUNNING ||
@@ -147,10 +147,10 @@
                         <h2 class="my-0 text-2xl">CPU</h2>
                     </div>
                     <p class="!my-0 text-gray-400 h-6 overflow-hidden">
-                        {{ compose?.services.windows.environment.CPU_CORES }} Virtual Cores
+                        {{ compose?.services.windows.environment.CPU_CORES }} 虚拟核心
                     </p>
                     <p class="!my-0 text-gray-400 h-6 overflow-hidden">
-                        Frequency: {{ (winboat.metrics.value.cpu.frequency / 1000).toFixed(2) }} GHz
+                        频率：{{ (winboat.metrics.value.cpu.frequency / 1000).toFixed(2) }} GHz
                     </p>
                 </div>
             </x-card>
@@ -166,13 +166,13 @@
                 <div>
                     <div class="flex flex-row gap-2 items-center mb-2">
                         <Icon class="size-8 text-violet-400" icon="game-icons:ram"></Icon>
-                        <h2 class="my-0 text-2xl">RAM</h2>
+                        <h2 class="my-0 text-2xl">内存</h2>
                     </div>
                     <p class="!my-0 text-gray-400 h-6 overflow-hidden">
-                        {{ Math.round(winboat.metrics.value.ram.total / 1024).toFixed(2) }} GB Total RAM
+                        {{ Math.round(winboat.metrics.value.ram.total / 1024).toFixed(2) }} GB 总内存
                     </p>
                     <p class="!my-0 text-gray-400 h-6 overflow-hidden">
-                        {{ (winboat.metrics.value.ram.used / 1024).toFixed(2) }} GB Used RAM
+                        {{ (winboat.metrics.value.ram.used / 1024).toFixed(2) }} GB 已用内存
                     </p>
                 </div>
             </x-card>
@@ -188,13 +188,13 @@
                 <div>
                     <div class="flex flex-row gap-2 items-center mb-2">
                         <Icon class="size-8 text-violet-400" icon="carbon:vmdk-disk"></Icon>
-                        <h2 class="my-0 text-2xl">Disk</h2>
+                        <h2 class="my-0 text-2xl">磁盘</h2>
                     </div>
                     <p class="!my-0 text-gray-400 h-6 overflow-hidden">
-                        {{ (winboat.metrics.value.disk.total / 1024).toFixed(2) }} GB Total Disk Space
+                        {{ (winboat.metrics.value.disk.total / 1024).toFixed(2) }} GB 磁盘总空间
                     </p>
                     <p class="!my-0 text-gray-400 h-6 overflow-hidden">
-                        {{ (winboat.metrics.value.disk.used / 1024).toFixed(2) }} GB Used Space
+                        {{ (winboat.metrics.value.disk.used / 1024).toFixed(2) }} GB 已用空间
                     </p>
                 </div>
             </x-card>
@@ -278,6 +278,6 @@ const chartOptions = ref({
         type: "solid", // Switched from gradient to solid
         colors: ["#A78AF9"], // Nice purple for the filled section
     },
-    labels: ["Average Results"],
+    labels: ["平均结果"],
 });
 </script>
