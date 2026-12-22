@@ -42,14 +42,13 @@
                     <div v-if="currentStep.id === StepID.WELCOME" class="step-block">
                         <h1 class="text-3xl font-semibold">{{ currentStep.title }}</h1>
                         <p class="text-lg text-gray-400">
-                            WinBoat is a full-fledged app that helps you natively run Windows applications on your Linux
-                            machine with ease.
+                            WinBoat 是一个帮助你轻松在 Linux 上原生运行 Windows 应用的完整应用。
                         </p>
                         <p class="text-lg text-gray-400">
-                            We will go through a few required steps to get you started in no time.
+                            我们将通过几个必要的步骤，带你快速完成配置。
                         </p>
                         <div class="flex flex-row gap-4">
-                            <x-button toggled class="px-6" @click="currentStepIdx++">Next</x-button>
+                            <x-button toggled class="px-6" @click="currentStepIdx++">下一步</x-button>
                         </div>
                     </div>
 
@@ -57,15 +56,14 @@
                     <div v-if="currentStep.id === StepID.LICENSE" class="step-block">
                         <h1 class="text-3xl font-semibold">{{ currentStep.title }}</h1>
                         <p class="text-lg text-gray-400">
-                            WinBoat is open-source software licensed under the MIT License. Please review the license
-                            agreement below.
+                            WinBoat 是基于 MIT 许可证的开源软件，请查看下方的许可协议。
                         </p>
                         <pre class="text-sm text-gray-400 bg-neutral-800 p-4 rounded-lg overflow-auto">
                             {{ license }}
                         </pre>
                         <div class="flex flex-row gap-4">
-                            <x-button class="px-6" @click="currentStepIdx--">Back</x-button>
-                            <x-button toggled class="px-6" @click="currentStepIdx++">I Agree</x-button>
+                            <x-button class="px-6" @click="currentStepIdx--">上一步</x-button>
+                            <x-button toggled class="px-6" @click="currentStepIdx++">我同意</x-button>
                         </div>
                     </div>
 
@@ -73,32 +71,32 @@
                     <div v-if="currentStep.id === StepID.PREREQUISITES" class="step-block">
                         <h1 class="text-3xl font-semibold">{{ currentStep.title }}</h1>
                         <p class="text-lg text-gray-400">
-                            In order to run WinBoat, your computer must meet the following requirements.
+                            要运行 WinBoat，你的计算机必须满足以下要求。
                         </p>
                         <ul class="text-lg text-gray-400 list-none space-y-1.5 bg-neutral-800 py-3 rounded-lg">
                             <li class="flex items-center gap-2">
                                 <span v-if="specs.ramGB >= MIN_HOST_RAM_GB" class="text-green-500">✔</span>
                                 <span v-else class="text-red-500">✘</span>
-                                At least {{ MIN_HOST_RAM_GB }} GB of RAM (Detected: {{ specs.ramGB }} GB)
+                                至少 {{ MIN_HOST_RAM_GB }} GB 内存（检测到：{{ specs.ramGB }} GB）
                             </li>
 
                             <li class="flex items-center gap-2">
                                 <span v-if="specs.cpuCores >= 2" class="text-green-500">✔</span>
                                 <span v-else class="text-red-500">✘</span>
-                                At least 2 CPU cores (Detected: {{ specs.cpuCores }} cores)
+                                至少 2 个 CPU 核心（检测到：{{ specs.cpuCores }} 个）
                             </li>
 
                             <li class="flex items-center gap-2">
                                 <span v-if="specs.kvmEnabled" class="text-green-500">✔</span>
                                 <span v-else class="text-red-500">✘</span>
-                                Virtualization (KVM) enabled
+                                已启用虚拟化（KVM）
                                 <a
                                     href="https://duckduckgo.com/?t=h_&q=how+to+enable+virtualization+in+%3Cmotherboard+brand%3E+bios&ia=web"
                                     @click="openAnchorLink"
                                     target="_blank"
                                     class="text-violet-400 hover:underline ml-1"
                                 >
-                                    How?
+                                    如何解决？
                                 </a>
                             </li>
 
@@ -120,7 +118,7 @@
                                         </x-menu>
                                     </x-select>
                                 </div>
-                                installed
+                                容器运行时已安装
                                 <a
                                     :href="containerRuntime === ContainerRuntimes.PODMAN
                                         ? 'https://podman.io/getting-started/installation'
@@ -128,7 +126,7 @@
                                     @click="openAnchorLink"
                                     target="_blank"
                                     class="text-violet-400 hover:underline ml-1"
-                                >How?</a>
+                                >如何解决？</a>
                             </li>
 
                             <!-- Docker Specific Requirements -->
@@ -144,13 +142,13 @@
                                         >✔</span
                                     >
                                     <span v-else class="text-red-500">✘</span>
-                                    Docker Compose v2 installed
+                                    已安装 Docker Compose v2
                                     <a
                                         href="https://docs.docker.com/compose/install/#plugin-linux-only"
                                         @click="openAnchorLink"
                                         target="_blank"
                                         class="text-violet-400 hover:underline ml-1"
-                                        >How?</a
+                                        >如何解决？</a
                                     >
                                 </li>
 
@@ -165,15 +163,15 @@
                                         >✔</span
                                     >
                                     <span v-else class="text-red-500">✘</span>
-                                    User added to the
-                                    <span class="font-mono bg-neutral-700 rounded-md px-0.5">docker</span> group
-                                    <span class="text-gray-600"> (Relog required) </span>
+                                    用户已加入
+                                    <span class="font-mono bg-neutral-700 rounded-md px-0.5">docker</span> 组
+                                    <span class="text-gray-600">（需要重新登录）</span>
                                     <a
                                         href="https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user"
                                         @click="openAnchorLink"
                                         target="_blank"
                                         class="text-violet-400 hover:underline ml-1"
-                                        >How?</a
+                                        >如何解决？</a
                                     >
                                 </li>
 
@@ -188,14 +186,14 @@
                                         >✔</span
                                     >
                                     <span v-else class="text-red-500">✘</span>
-                                    Docker daemon is running
-                                    <span class="text-gray-600"> (Also enable on boot) </span>
+                                    Docker 守护进程正在运行
+                                    <span class="text-gray-600">（也请设置为开机启动）</span>
                                     <a
                                         href="https://docs.docker.com/config/daemon/start/"
                                         @click="openAnchorLink"
                                         target="_blank"
                                         class="text-violet-400 hover:underline ml-1"
-                                        >How?</a
+                                        >如何解决？</a
                                     >
                                 </li>
                             </template>
@@ -213,27 +211,27 @@
                                         >✔</span
                                     >
                                     <span v-else class="text-red-500">✘</span>
-                                    Podman Compose installed
+                                    已安装 Podman Compose
                                     <a
                                         href="https://github.com/containers/podman-compose?tab=readme-ov-file#installation"
                                         @click="openAnchorLink"
                                         target="_blank"
                                         class="text-violet-400 hover:underline ml-1"
-                                        >How?</a
+                                        >如何解决？</a
                                     >
                                 </li>
                             </template>
                             <li class="flex items-center gap-2">
                                 <span v-if="specs.freeRDP3Installed" class="text-green-500">✔</span>
                                 <span v-else class="text-red-500">✘</span>
-                                FreeRDP 3.x.x installed
+                                已安装 FreeRDP 3.x.x
                                 <a
                                     href="https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds"
                                     @click="openAnchorLink"
                                     target="_blank"
                                     class="text-violet-400 hover:underline ml-1"
                                 >
-                                    How?
+                                    如何解决？
                                 </a>
                             </li>
                         </ul>
@@ -243,7 +241,7 @@
                                 class="size-3.5"
                                 :class="{ 'animate-spin': checkingPrerequisites }"
                             />
-                            <span>Next check</span>
+                            <span>下次检查</span>
                             <div class="h-0.5 flex-1 overflow-hidden rounded-full bg-neutral-700">
                                 <div
                                     :key="prerequisiteRefreshSequence"
@@ -252,14 +250,14 @@
                             </div>
                         </div>
                         <div class="flex flex-row gap-4 mt-6">
-                            <x-button class="px-6" @click="currentStepIdx--">Back</x-button>
+                            <x-button class="px-6" @click="currentStepIdx--">上一步</x-button>
                             <x-button
                                 toggled
                                 class="px-6"
                                 @click="continueFromPrerequisites"
                                 :disabled="!satisfiesPrequisites(specs, containerSpecs)"
                             >
-                                Next
+                                下一步
                             </x-button>
                         </div>
                     </div>
@@ -268,19 +266,17 @@
                     <div v-if="currentStep.id === StepID.INSTALL_LOCATION" class="step-block">
                         <h1 class="text-3xl font-semibold">{{ currentStep.title }}</h1>
                         <p class="text-lg text-gray-400">
-                            Choose where you want to install WinBoat. Files related to the Windows virtual machine will
-                            be stored in this location.
+                            选择 WinBoat 的安装位置，Windows 虚拟机的文件将存储在此处。
                         </p>
                         <p class="text-lg text-gray-400">
-                            Make sure you have at least {{ MIN_DISK_GB }}GB of disk space available in the selected
-                            location.
+                            请确保所选位置至少还有 {{ MIN_DISK_GB }}GB 可用磁盘空间。
                         </p>
 
                         <div class="flex flex-row items-center mt-4">
                             <x-input
                                 id="install-location"
                                 type="text"
-                                placeholder="Select Install Location"
+                                placeholder="选择安装位置"
                                 readonly
                                 :value="installFolder"
                                 class="!max-w-full w-[300px] rounded-r-none"
@@ -289,7 +285,7 @@
                                 <x-label>/your/install/folder</x-label>
                             </x-input>
                             <x-button class="!rounded-l-none" toggled @click="selectInstallFolder">
-                                {{ installFolder ? "Change" : "Select" }}
+                                {{ installFolder ? "更改" : "选择" }}
                             </x-button>
                         </div>
 
@@ -303,19 +299,19 @@
                                 class="text-green-400 font-semibold"
                             >
                                 <Icon icon="line-md:check-all" class="inline size-4 -translate-y-0.5"></Icon>
-                                Valid install folder
+                                有效的安装文件夹
                             </div>
                         </div>
 
                         <div class="flex flex-row gap-4 mt-6">
-                            <x-button class="px-6" @click="currentStepIdx--">Back</x-button>
+                            <x-button class="px-6" @click="currentStepIdx--">上一步</x-button>
                             <x-button
                                 toggled
                                 class="px-6"
                                 :disabled="!installFolder || installFolderErrors?.length"
                                 @click="currentStepIdx++"
                             >
-                                Next
+                                下一步
                             </x-button>
                         </div>
                     </div>
@@ -324,14 +320,13 @@
                     <div v-if="currentStep.id === StepID.WINDOWS_CONFIG" class="step-block">
                         <h1 class="text-3xl font-semibold">{{ currentStep.title }}</h1>
                         <p class="text-lg text-gray-400">
-                            Pick the version of Windows you want to install, and the language you'd like to use.
+                            选择要安装的 Windows 版本和语言。
                         </p>
                         <p class="text-lg text-gray-400">
-                            You can only change these settings now. Once the installation is complete, you will not be
-                            able to change them unless you reinstall.
+                            这些设置只能在现在修改；安装完成后，除非重新安装，否则无法更改。
                         </p>
                         <div>
-                            <label for="select-edition" class="text-sm mb-4 text-neutral-400">Select Edition</label>
+                            <label for="select-edition" class="text-sm mb-4 text-neutral-400">选择版本</label>
                             <x-select
                                 id="select-edition"
                                 @change="(e: any) => (windowsVersion = e.detail.newValue)"
@@ -352,7 +347,7 @@
                             </x-select>
                         </div>
                         <div>
-                            <label for="select-language" class="text-sm mb-4 text-neutral-400">Select Language</label>
+                            <label for="select-language" class="text-sm mb-4 text-neutral-400">选择语言</label>
                             <x-select
                                 id="select-language"
                                 @change="(e: any) => (windowsLanguage = e.detail.newValue)"
@@ -373,7 +368,7 @@
                                                 v-if="['German', 'Hungarian'].includes(language)"
                                                 class="text-red-400"
                                             >
-                                                (Broken, use Language Pack)
+                                                （已损坏，请使用语言包）
                                             </span>
                                         </x-label>
                                     </x-menuitem>
@@ -382,19 +377,19 @@
                         </div>
                         <div class="mt-4">
                             <div class="flex flex-col gap-2">
-                                <label for="select-iso" class="text-xs text-neutral-400">Custom ISO (Optional)</label>
+                                <label for="select-iso" class="text-xs text-neutral-400">自定义 ISO（可选）</label>
                                 <div class="flex items-center gap-2">
                                     <x-button id="select-iso" class="text-sm w-64" @click="selectIsoFile">
-                                        Select ISO File
+                                        选择 ISO 文件
                                     </x-button>
                                     <span class="relative group">
                                         <Icon icon="line-md:alert" class="text-neutral-400 cursor-pointer" />
                                         <span
                                             class="absolute bottom-5 left-[-160px] z-50 w-[320px] bg-neutral-900 text-xs text-gray-300 rounded-lg shadow-lg px-3 py-2 hidden group-hover:block transition-opacity duration-200 pointer-events-none"
                                         >
-                                            We offer you the possibility of using a custom Windows ISO for your
-                                            convenience, however we can't provide any support if your custom ISO breaks
-                                            or certain features within WinBoat stop working.
+                                            我们支持使用自定义 Windows ISO，
+                                            但如果自定义 ISO 导致系统损坏
+                                            或 WinBoat 功能异常，我们无法提供支持。
                                         </span>
                                     </span>
                                 </div>
@@ -402,34 +397,32 @@
                                     v-if="customIsoPath"
                                     class="text-xs text-gray-400 font-semibold flex items-center gap-2"
                                 >
-                                    Selected: {{ customIsoFileName }}
+                                    已选择：{{ customIsoFileName }}
                                     <x-button size="small" class="ml-2 px-2 py-0" @click="deselectIsoFile"
-                                        >Remove</x-button
+                                        >移除</x-button
                                     >
                                 </span>
                             </div>
                         </div>
                         <div class="flex flex-row gap-4 mt-6" :class="{ '!mt-2': customIsoPath }">
-                            <x-button class="px-6" @click="currentStepIdx--">Back</x-button>
-                            <x-button toggled class="px-6" @click="currentStepIdx++">Next</x-button>
+                            <x-button class="px-6" @click="currentStepIdx--">上一步</x-button>
+                            <x-button toggled class="px-6" @click="currentStepIdx++">下一步</x-button>
                         </div>
                     </div>
 
                     <!-- User Configuration -->
                     <div v-if="currentStep.id === StepID.USER_CONFIG" class="step-block">
                         <h1 class="text-3xl font-semibold">{{ currentStep.title }}</h1>
-                        <p class="text-lg text-gray-400">Configure the username and password for Windows.</p>
+                        <p class="text-lg text-gray-400">配置 Windows 的用户名和密码。</p>
 
                         <p class="text-lg text-gray-400">
-                            These credentials will be used to log in to the Windows virtual machine and to access it
-                            through Remote Desktop Protocol (RDP). You will not be able to change these settings later
-                            on unless you reinstall.
+                            这些凭据用于登录 Windows 虚拟机并通过远程桌面协议（RDP）访问它；之后除非重新安装，否则无法更改。
                         </p>
 
                         <div class="flex flex-row gap-4">
                             <div class="flex flex-col gap-4">
                                 <div>
-                                    <label for="select-username" class="text-sm mb-4 text-neutral-400">Username</label>
+                                    <label for="select-username" class="text-sm mb-4 text-neutral-400">用户名</label>
                                     <x-input
                                         id="select-username"
                                         class="w-64 max-w-64"
@@ -442,12 +435,12 @@
                                         @input="(e: any) => (username = e.target.value)"
                                     >
                                         <x-icon href="#person"></x-icon>
-                                        <x-label>Name</x-label>
+                                        <x-label>名称</x-label>
                                     </x-input>
                                 </div>
 
                                 <div>
-                                    <label for="select-password" class="text-sm mb-4 text-neutral-400">Password</label>
+                                    <label for="select-password" class="text-sm mb-4 text-neutral-400">密码</label>
                                     <x-input
                                         id="select-password"
                                         class="w-64 max-w-64"
@@ -460,13 +453,13 @@
                                         @input="(e: any) => (password = e.target.value)"
                                     >
                                         <x-icon href="#lock"></x-icon>
-                                        <x-label>Password</x-label>
+                                        <x-label>密码</x-label>
                                     </x-input>
                                 </div>
 
                                 <div>
                                     <label for="confirm-password" class="text-sm mb-4 text-neutral-400">
-                                        Confirm Password
+                                        确认密码
                                     </label>
                                     <x-input
                                         id="confirm-password"
@@ -480,7 +473,7 @@
                                         @input="(e: any) => (confirmPassword = e.target.value)"
                                     >
                                         <x-icon href="#lock" />
-                                        <x-label>Confirm Password</x-label>
+                                        <x-label>确认密码</x-label>
                                     </x-input>
                                 </div>
                             </div>
@@ -502,14 +495,14 @@
                         </div>
 
                         <div class="flex flex-row gap-4 mt-6">
-                            <x-button class="px-6" @click="currentStepIdx--">Back</x-button>
+                            <x-button class="px-6" @click="currentStepIdx--">上一步</x-button>
                             <x-button
                                 :disabled="usernameErrors.length || passwordErrors.length"
                                 toggled
                                 class="px-6"
                                 @click="currentStepIdx++"
                             >
-                                Next
+                                下一步
                             </x-button>
                         </div>
                     </div>
@@ -518,18 +511,16 @@
                     <div v-if="currentStep.id === StepID.HARDWARE_CONFIG" class="step-block">
                         <h1 class="text-3xl font-semibold">{{ currentStep.title }}</h1>
                         <p class="text-lg text-gray-400">
-                            WinBoat utilizes a containerized KVM virtual machine to run Windows applications. Please
-                            configure the hardware settings for the virtual machine.
+                            WinBoat 通过容器化的 KVM 虚拟机运行 Windows 应用，请配置虚拟机的硬件设置。
                         </p>
 
                         <p class="text-lg text-gray-400">
-                            It is not recommended to allocate more than half of your system resources to Windows. You
-                            will be able to change these settings later on if needed.
+                            不建议将超过一半的系统资源分配给 Windows；之后如有需要，你可以修改这些设置。
                         </p>
 
                         <div class="flex flex-col gap-6">
                             <div>
-                                <label for="select-cpu-cores" class="text-sm text-neutral-400">Select CPU Cores</label>
+                                <label for="select-cpu-cores" class="text-sm text-neutral-400">选择 CPU 核心数</label>
                                 <div class="flex flex-row gap-4 items-center">
                                     <x-slider
                                         id="select-cpu-cores"
@@ -541,31 +532,27 @@
                                         step="1"
                                         ticks
                                     />
-                                    <x-label>{{ cpuCores }} Core{{ cpuCores > 1 ? "s" : "" }}</x-label>
+                                    <x-label>{{ cpuCores }} 核心</x-label>
                                 </div>
                             </div>
 
                             <div>
                                 <label for="select-ram" class="text-sm text-neutral-400">
-                                    Select RAM
+                                    选择内存
                                     <span
                                         v-if="ramGB < RECOMMENDED_VM_RAM_GB || memoryInfo.availableGB < ramGB"
                                         class="relative group text-white font-bold text-xs rounded-full bg-red-600 px-2 pb-0.5 ml-2 hover:bg-red-700 transition"
                                     >
                                         <Icon icon="line-md:alert" class="inline size-4 -translate-y-0.5" />
-                                        Warning
+                                        警告
                                         <span
                                             class="absolute bottom-5 right-[-160px] z-50 w-[320px] bg-neutral-900 text-xs text-gray-300 rounded-lg shadow-lg px-3 py-2 hidden group-hover:block transition-opacity duration-200 pointer-events-none"
                                         >
                                             <span v-if="ramGB < RECOMMENDED_VM_RAM_GB" class="block">
-                                                Allocating less than the recommended {{ RECOMMENDED_VM_RAM_GB }} GB of
-                                                RAM may limit Windows performance.
+                                                分配低于建议值 {{ RECOMMENDED_VM_RAM_GB }} GB 的内存可能会限制 Windows 性能。
                                             </span>
                                             <span v-if="memoryInfo.availableGB < ramGB" class="block">
-                                                You don't have enough unused memory available to allocate the requested
-                                                amount of RAM. You currently have ~{{ memoryInfo.availableGB }} GB of
-                                                unused memory available. If you continue with this amount of RAM, the
-                                                container will likely crash.
+                                                没有足够的可用内存来分配所选大小，当前约有 {{ memoryInfo.availableGB }} GB 可用内存；如果继续，容器可能会崩溃。
                                             </span>
                                         </span>
                                     </span>
@@ -586,21 +573,17 @@
 
                             <div>
                                 <label for="select-disk" class="text-sm text-neutral-400">
-                                    Select Disk Size
+                                    选择磁盘大小
                                     <span
                                         v-if="(installFolderDiskSpaceGB || 0) - diskSpaceGB < 5"
                                         class="relative group text-white font-bold text-xs rounded-full bg-red-600 px-2 pb-0.5 ml-2 hover:bg-red-700 transition"
                                     >
                                         <Icon icon="line-md:alert" class="inline size-4 -translate-y-0.5"></Icon>
-                                        Warning
+                                        警告
                                         <span
                                             class="absolute bottom-5 right-[-160px] z-50 w-[320px] bg-neutral-900 text-xs text-gray-300 rounded-lg shadow-lg px-3 py-2 hidden group-hover:block transition-opacity duration-200 pointer-events-none"
                                         >
-                                            You're about to allocate most of your remaining disk space with less than
-                                            5GB in excess. You currently have ~{{ installFolderDiskSpaceGB }} GB of disk
-                                            space available for the drive corresponding to {{ installFolder }}. If you
-                                            continue with this disk size, you may run out of space and encounter
-                                            unexpected issues.
+                                            你将分配掉几乎全部剩余磁盘空间（余量不足 5GB）。{{ installFolder }} 所在磁盘当前约有 {{ installFolderDiskSpaceGB }} GB 可用空间；继续可能导致空间耗尽并出现意外问题。
                                         </span>
                                     </span>
                                 </label>
@@ -620,23 +603,20 @@
                         </div>
 
                         <div class="flex flex-row gap-4 mt-6">
-                            <x-button class="px-6" @click="currentStepIdx--">Back</x-button>
-                            <x-button toggled class="px-6" @click="currentStepIdx++">Next</x-button>
+                            <x-button class="px-6" @click="currentStepIdx--">上一步</x-button>
+                            <x-button toggled class="px-6" @click="currentStepIdx++">下一步</x-button>
                         </div>
                     </div>
 
                     <!-- Folder Sharing -->
                     <div v-if="currentStep.id === StepID.SHOULD_SHARE_HOME_FOLDER" class="step-block">
-                        <h1 class="text-3xl font-semibold">Folder Sharing</h1>
+                        <h1 class="text-3xl font-semibold">文件夹共享</h1>
                         <p class="text-lg text-gray-400">
-                            WinBoat allows you to share a folder from your Linux system with the Windows virtual machine.
-                            You can choose whether to enable this feature and select which folder to share.
+                            WinBoat 允许你将 Linux 系统中的一个文件夹共享给 Windows 虚拟机，你可以选择是否启用以及要共享的文件夹。
                         </p>
                         <p class="text-lg text-gray-400">
-                            <b>⚠️ WARNING:</b>
-                            Sharing a folder exposes your Linux files to Windows-specific malware and viruses.
-                            Only enable this feature if you understand the risks involved. Always be careful with the
-                            files you download and open in Windows.
+                            <b>⚠️ 警告：</b>
+                            共享文件夹会使你的 Linux 文件面临 Windows 恶意软件和病毒的风险，仅在了解风险时启用；在 Windows 中下载和打开文件时请务必小心。
                         </p>
 
                         <x-checkbox
@@ -644,14 +624,14 @@
                             @toggle="folderSharing = !folderSharing"
                             :toggled="folderSharing"
                         >
-                            <x-label><strong>Enable folder sharing</strong></x-label>
+                            <x-label><strong>启用文件夹共享</strong></x-label>
                             <x-label class="text-gray-400">
-                                By checking this box, you acknowledge the risks mentioned above
+                                勾选此框即表示你已了解上述风险
                             </x-label>
                         </x-checkbox>
 
                         <div v-if="folderSharing" class="flex flex-col gap-2 my-4">
-                            <label class="text-sm text-neutral-400">Shared Folder Location</label>
+                            <label class="text-sm text-neutral-400">共享文件夹位置</label>
                             <div class="flex flex-row items-center gap-2">
                                 <x-button
                                     :toggled="sharedFolderMode === 'home'"
@@ -666,7 +646,7 @@
                             <div class="flex flex-row items-center">
                                 <x-input
                                     type="text"
-                                    placeholder="Select Folder to Share"
+                                    placeholder="选择要共享的文件夹"
                                     readonly
                                     :value="sharedFolderDisplay"
                                     class="!max-w-full w-[300px] rounded-r-none"
@@ -675,20 +655,20 @@
                                     <x-label>/your/shared/folder</x-label>
                                 </x-input>
                                 <x-button class="!rounded-l-none" toggled @click="selectSharedFolder">
-                                    {{ sharedFolderPath ? "Change" : "Select" }}
+                                    {{ sharedFolderPath ? "更改" : "选择" }}
                                 </x-button>
                             </div>
                         </div>
 
                         <div class="flex flex-row gap-4 mt-6">
-                            <x-button class="px-6" @click="currentStepIdx--">Back</x-button>
+                            <x-button class="px-6" @click="currentStepIdx--">上一步</x-button>
                             <x-button
                                 toggled
                                 class="px-6"
                                 @click="currentStepIdx++"
                                 :disabled="folderSharing && !sharedFolderPath"
                             >
-                                Next
+                                下一步
                             </x-button>
                         </div>
                     </div>
@@ -697,51 +677,51 @@
                     <div v-if="currentStep.id === StepID.REVIEW" class="step-block">
                         <h1 class="text-3xl font-semibold">{{ currentStep.title }}</h1>
                         <p class="text-lg text-gray-400">
-                            Please review the settings you've chosen for your WinBoat installation. If everything looks
-                            correct, click "Install" to begin.
+                            请检查你为 WinBoat 安装选择的设置。如果一切正常，
+                            点击“安装”开始。
                         </p>
 
                         <div class="bg-neutral-800 p-6 rounded-lg flex flex-col gap-4">
-                            <h2 class="text-xl font-medium text-white mt-0 mb-2">Your Configuration</h2>
+                            <h2 class="text-xl font-medium text-white mt-0 mb-2">当前配置</h2>
 
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="flex flex-col">
-                                    <span class="text-sm text-gray-400">Container Runtime</span>
+                                    <span class="text-sm text-gray-400">容器运行时</span>
                                     <span class="text-base text-white">{{ containerRuntime }}</span>
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="text-sm text-gray-400">Language</span>
+                                    <span class="text-sm text-gray-400">语言</span>
                                     <span class="text-base text-white">{{ windowsLanguage }}</span>
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="text-sm text-gray-400">Windows Version</span>
+                                    <span class="text-sm text-gray-400">Windows 版本</span>
                                     <span class="text-base text-white">{{ WINDOWS_VERSIONS[windowsVersion] }}</span>
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="text-sm text-gray-400">CPU Cores</span>
-                                    <span class="text-base text-white">{{ cpuCores }} Cores</span>
+                                    <span class="text-sm text-gray-400">CPU 核心数</span>
+                                    <span class="text-base text-white">{{ cpuCores }} 核心</span>
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="text-sm text-gray-400">RAM</span>
+                                    <span class="text-sm text-gray-400">内存</span>
                                     <span class="text-base text-white">{{ ramGB }} GB</span>
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="text-sm text-gray-400">Disk Size</span>
+                                    <span class="text-sm text-gray-400">磁盘大小</span>
                                     <span class="text-base text-white">{{ diskSpaceGB }} GB</span>
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="text-sm text-gray-400">Username</span>
+                                    <span class="text-sm text-gray-400">用户名</span>
                                     <span class="text-base text-white">{{ username }}</span>
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="text-sm text-gray-400">Install Location</span>
+                                    <span class="text-sm text-gray-400">安装位置</span>
                                     <span class="text-base text-white">{{ installFolder }}</span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="flex flex-row gap-4 mt-6">
-                            <x-button class="px-6" @click="currentStepIdx--">Back</x-button>
+                            <x-button class="px-6" @click="currentStepIdx--">上一步</x-button>
                             <x-button
                                 toggled
                                 class="px-6"
@@ -750,17 +730,16 @@
                                     install();
                                 "
                             >
-                                Install
+                                安装
                             </x-button>
                         </div>
                     </div>
 
                     <!-- Installation -->
                     <div v-if="currentStep.id === StepID.INSTALL" class="step-block">
-                        <h1 class="text-3xl font-semibold">Installation</h1>
+                        <h1 class="text-3xl font-semibold">安装</h1>
                         <p class="text-lg text-gray-400 text-justify">
-                            WinBoat is now installing Windows. Please be patient as this may take up to an hour. In the
-                            meantime, you can grab a coffee and check the installation status
+                            WinBoat 正在安装 Windows，这个过程可能需要一个小时，请耐心等待。你可以趁此期间喝杯咖啡，并在浏览器中查看安装状态
                             <span v-if="linkableInstallSteps.includes(installState)">
                                 <a :href="NOVNC_URL" @click="openAnchorLink">in your browser</a>.
                             </span>
@@ -802,18 +781,18 @@
                         >
                             <Icon icon="line-md:alert" class="size-16 text-red-500"></Icon>
                             <x-label class="text-lg text-gray-400 text-center">
-                                An error occurred while installing Windows. Please check the logs in
+                                安装 Windows 时发生错误。请查看
                                 <span class="font-mono bg-neutral-700 rounded-md px-0.5">~/.winboat</span>
-                                and verify
+                                中的日志，并在终端运行
                                 <span class="font-mono bg-neutral-700 rounded-md px-0.5"
                                     >{{ installManager!.container.executableAlias }} logs WinBoat</span
                                 >
-                                in your terminal for more information.
+                                获取更多信息。
                             </x-label>
                             <x-label class="text-lg text-gray-400 text-center">
-                                To reset and try again, follow
-                                <a href="https://rentry.org/winboat_retry_install" @click="openAnchorLink">these</a>
-                                instructions.
+                                如需重置并重试，请按照
+                                <a href="https://rentry.org/winboat_retry_install" @click="openAnchorLink">这些</a>
+                                说明操作。
                             </x-label>
                         </div>
 
@@ -824,9 +803,9 @@
                         >
                             <Icon icon="line-md:confirm-circle" class="size-16 text-green-500"></Icon>
                             <x-label class="text-lg text-gray-400 text-center">
-                                Windows has been installed successfully!
+                                Windows 已成功安装！
                             </x-label>
-                            <x-button @click="$router.push('/home')">Finish</x-button>
+                            <x-button @click="$router.push('/home')">完成</x-button>
                         </div>
                     </div>
                 </div>
@@ -889,57 +868,57 @@ enum StepID {
 const steps: Step[] = [
     {
         id: StepID.WELCOME,
-        title: "Welcome to WinBoat",
+        title: "欢迎使用 WinBoat",
         icon: "tdesign:wave-bye-filled",
     },
     {
         id: StepID.LICENSE,
-        title: "License Agreement",
+        title: "许可协议",
         icon: "line-md:text-box-multiple",
     },
     {
         id: StepID.PREREQUISITES,
-        title: "Pre-Requisites",
+        title: "环境要求",
         icon: "line-md:check-all",
     },
     {
         id: StepID.INSTALL_LOCATION,
-        title: "Install Location",
+        title: "安装位置",
         icon: "line-md:folder-arrow-down-filled",
     },
     {
         id: StepID.WINDOWS_CONFIG,
-        title: "Configure Windows",
+        title: "配置 Windows",
         icon: "mage:microsoft-windows",
     },
     {
         id: StepID.USER_CONFIG,
-        title: "User Configuration",
+        title: "用户配置",
         icon: "line-md:account",
     },
     {
         id: StepID.HARDWARE_CONFIG,
-        title: "Hardware Configuration",
+        title: "硬件配置",
         icon: "famicons:hardware-chip-outline",
     },
     {
         id: StepID.SHOULD_SHARE_HOME_FOLDER,
-        title: "Folder Sharing",
+        title: "文件夹共享",
         icon: "line-md:link",
     },
     {
         id: StepID.REVIEW,
-        title: "Review",
+        title: "确认配置",
         icon: "solar:pin-list-bold",
     },
     {
         id: StepID.INSTALL,
-        title: "Installation",
+        title: "安装",
         icon: "line-md:downloading-loop",
     },
     {
         id: StepID.FINISH,
-        title: "Finish",
+        title: "完成",
         icon: "bx:bxs-check-circle",
     },
 ];
@@ -1085,19 +1064,19 @@ const usernameErrors = computed(() => {
 
     // At least 2 characters
     if (username.value.length < 2) {
-        errors.push("Must be at least 2 characters long");
+        errors.push("至少需要 2 个字符");
     }
 
     // Only ASCII letters, numbers, and dashes are allowed
     if (!/^[a-zA-Z0-9-]+$/.test(username.value)) {
-        errors.push("Must only contain ASCII letters, numbers, and dashes");
+        errors.push("只能包含 ASCII 字母、数字和连字符");
     }
 
     // Names reserved for built-in Windows accounts can't be used for the new user;
     // the dockur/windows container rejects them when it starts
     const reservedNames = ["administrator", "guest", "defaultaccount", "wdagutilityaccount", "wsiaccount", "none"];
     if (reservedNames.includes(username.value.toLowerCase())) {
-        errors.push("This username is reserved for a built-in Windows account");
+        errors.push("该用户名是 Windows 内置账户保留名");
     }
 
     return errors;
@@ -1108,17 +1087,17 @@ const passwordErrors = computed(() => {
 
     // Must match confirm password
     if (password.value !== confirmPassword.value) {
-        errors.push("Passwords do not match");
+        errors.push("两次输入的密码不一致");
     }
 
     // Only alphanumeric characters are allowed
     if (!/^[a-zA-Z0-9]+$/.test(password.value)) {
-        errors.push("Must only contain alphanumeric characters");
+        errors.push("只能包含字母和数字");
     }
 
     // At least 4 characters
     if (password.value.length < 4) {
-        errors.push("Must be at least 4 characters long");
+        errors.push("至少需要 4 个字符");
     }
 
     return errors;
@@ -1127,7 +1106,7 @@ const passwordErrors = computed(() => {
 function selectIsoFile() {
     electron.dialog
         .showOpenDialog({
-            title: "Select ISO File",
+            title: "选择 ISO 文件",
             filters: [
                 {
                     name: "ISO Files",
@@ -1157,7 +1136,7 @@ function deselectIsoFile() {
 function selectInstallFolder() {
     electron.dialog
         .showOpenDialog({
-            title: "Select Install Folder",
+            title: "选择安装文件夹",
             properties: ["openDirectory", "createDirectory"],
         })
         .then(result => {
@@ -1174,7 +1153,7 @@ const installFolderErrors = computedAsync(async () => {
     let errors: string[] = [];
 
     if (!installFolder.value) {
-        errors.push("Please select an install location");
+        errors.push("请选择安装位置");
         return errors; // <- The rest shouldn't be ran if no path is selected
     }
 
@@ -1187,7 +1166,7 @@ const installFolderErrors = computedAsync(async () => {
         fs.accessSync(parentPath, fs.constants.W_OK);
     } catch (err) {
         console.error(err);
-        errors.push("The selected install location is not writable");
+        errors.push("所选安装位置不可写");
     }
 
     // Check if we have enough disk space
@@ -1219,7 +1198,7 @@ function setSharedFolderMode(mode: "home" | "pwd") {
 function selectSharedFolder() {
     electron.dialog
         .showOpenDialog({
-            title: "Select Folder to Share",
+            title: "选择要共享的文件夹",
             properties: ["openDirectory"],
             defaultPath: sharedFolderPath.value || os.homedir(),
         })
