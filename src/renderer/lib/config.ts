@@ -1,6 +1,5 @@
 const fs: typeof import("fs") = require("node:fs");
 const path: typeof import("path") = require("node:path");
-import { reactive } from "vue";
 import { type WinApp } from "../../types";
 import { WINBOAT_DIR } from "./constants";
 import { type PTSerializableDeviceInfo } from "./usbmanager";
@@ -149,7 +148,7 @@ export class WinboatConfig {
     }
 
     private constructor() {
-        this.configData = reactive(WinboatConfig.readConfigObject()!);
+        this.configData = WinboatConfig.readConfigObject()!;
 
         // Set correct versionData
         if(this.config.versionData.current.versionToken !== currentVersion.versionToken) {
@@ -178,7 +177,7 @@ export class WinboatConfig {
     }
 
     set config(newConfig: WinboatConfigObj) {
-        this.configData = reactive({ ...newConfig });
+        this.configData = { ...newConfig };
         WinboatConfig.writeConfigObject(newConfig);
         console.info("Wrote modified config to disk");
     }

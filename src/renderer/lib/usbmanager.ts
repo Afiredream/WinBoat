@@ -58,14 +58,7 @@ export class USBManager {
         // Pre-cache existing devices, otherwise on detach we won't have any info about them
         // if they are not in the database
         this.devices.value.forEach(d => this.stringifyDevice(d));
-        // Keep the passed-through device list in sync no matter where the config was changed
-        watch(
-            () => this.#wbConfig.config.passedThroughDevices,
-            devices => {
-                this.ptDevices.value = devices;
-            },
-            { immediate: true, deep: true },
-        );
+        this.ptDevices.value = this.#wbConfig.config.passedThroughDevices;
         this.#setupDeviceUpdateListeners();
         this.#setupGuestListener();
     }
