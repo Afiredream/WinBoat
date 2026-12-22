@@ -9,10 +9,28 @@ import { WinboatConfig } from "./config";
 import { createContainer } from "./containers/common";
 
 const fs: typeof import("fs") = require("fs");
+const os: typeof import("os") = require("os");
 const path: typeof import("path") = require("path");
 const crypto: typeof import("crypto") = require("node:crypto");
 const nodeFetch: typeof import("node-fetch").default = require("node-fetch");
 const logger = createLogger(path.join(WINBOAT_DIR, "install.log"));
+
+/**
+ * Compose keeps `HOME` as a `${HOME}` placeholder so the container always follows the
+ * user's home directory. Replace the concrete home prefix of a host path with that
+ * placeholder, so paths inside the home directory are not hardcoded.
+ */
+function toComposeHostPath(hostPath: string): string {
+    const home = os.homedir();
+    const normalizedHome = home.endsWith(path.sep) ? home.slice(0, -1) : home;
+
+    if (hostPath === normalizedHome) return "${HOME}";
+    if (hostPath.startsWith(`${normalizedHome}${path.sep}`)) {
+        return `\${HOME}${hostPath.slice(normalizedHome.length)}`;
+    }
+
+    return hostPath;
+}
 
 export enum InstallStates {
     IDLE = "Preparing",
@@ -96,12 +114,13 @@ export class InstallManager {
 
         // Storage folder mapping
         const storageFolderIdx = composeContent.services.windows.volumes.findIndex(vol => vol.includes("/storage"));
+        const storageVolume = `${toComposeHostPath(this.conf.installFolder)}:/storage`;
 
         if (storageFolderIdx === -1) {
             logger.warn("No /storage volume found in compose template, adding one...");
-            composeContent.services.windows.volumes.push(`${this.conf.installFolder}:/storage`);
+            composeContent.services.windows.volumes.push(storageVolume);
         } else {
-            composeContent.services.windows.volumes[storageFolderIdx] = `${this.conf.installFolder}:/storage`;
+            composeContent.services.windows.volumes[storageFolderIdx] = storageVolume;
         }
 
         // Shared folder mapping
