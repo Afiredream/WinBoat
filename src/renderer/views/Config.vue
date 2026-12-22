@@ -704,18 +704,18 @@ function refreshAvailableDevices() {
     console.info("[Available Devices] Debug", availableDevices.value);
 }
 
-function addDevice(device: Device): void {
+async function addDevice(device: Device): Promise<void> {
     try {
-        usbManager.addDeviceToPassthroughList(device);
+        await usbManager.addDeviceToPassthroughList(device);
         refreshAvailableDevices();
     } catch (error) {
         console.error("Failed to add device to passthrough list:", error);
     }
 }
 
-function removeDevice(ptDevice: PTSerializableDeviceInfo): void {
+async function removeDevice(ptDevice: PTSerializableDeviceInfo): Promise<void> {
     try {
-        usbManager.removeDeviceFromPassthroughList(ptDevice);
+        await usbManager.removeDeviceFromPassthroughList(ptDevice);
         refreshAvailableDevices();
     } catch (error) {
         console.error("Failed to remove device from passthrough list:", error);
