@@ -374,7 +374,7 @@ try {
         # Check if the (default) value exists and is not empty
         if ($entry.PSObject.Properties['(default)'] -and $entry.'(default)') {
             try {
-                # Expand %VAR% environment variables without evaluating PowerShell expressions
+                # Expand %VAR% environment variables and remove surrounding quotes
                 $pathValue = [System.Environment]::ExpandEnvironmentVariables($entry.'(default)'.Trim('"'))
             } catch { } # Ignore errors expanding variables
         }
@@ -454,7 +454,7 @@ if ($lnkFiles) {
                     try {
                         $link = $shell.CreateShortcut($lnk.FullName)
                         $rawTarget = $link.TargetPath
-                        # Expand %VAR% environment variables without evaluating PowerShell expressions
+                        # Resolve path if it contains %VAR% environment variables
                         if ($rawTarget) {
                             $target = try { [System.Environment]::ExpandEnvironmentVariables($rawTarget) } catch { $rawTarget }
                             
