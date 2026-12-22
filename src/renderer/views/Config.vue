@@ -442,6 +442,7 @@ import { Winboat } from "../lib/winboat";
 import { ContainerRuntimes, ContainerStatus } from "../lib/containers/common";
 import type { ComposeConfig } from "../../types";
 import { getSpecs } from "../lib/specs";
+import { splitHostContainerVolume } from "../lib/install";
 import { Icon } from "@iconify/vue";
 import { MultiMonitorMode, RdpArg, WinboatConfig } from "../lib/config";
 import { USBManager, type PTSerializableDeviceInfo } from "../lib/usbmanager";
@@ -512,8 +513,8 @@ async function assignValues() {
     const sharedVolume = compose.value.services.windows.volumes.find(v => v.includes("/shared"));
     if (sharedVolume) {
         shareFolder.value = true;
-        // Extract the path before :/shared
-        const [hostPath] = sharedVolume.split(":");
+        // Extract the path before the last colon (the container target)
+        const hostPath = splitHostContainerVolume(sharedVolume)?.host ?? "";
         sharedFolderPath.value = hostPath.replace("${HOME}", os.homedir());
     } else {
         shareFolder.value = false;

@@ -15,6 +15,7 @@ import { ContainerRuntimes, createContainer } from "./containers/common";
 import { ContainerManager, ContainerStatus, isStaleContainerError } from "./containers/container";
 import { ExecFileAsyncError } from "./exec-helper";
 import { QMPManager } from "./qmp";
+import { splitHostContainerVolume } from "./install";
 
 const nodeFetch: typeof import("node-fetch").default = require("node-fetch");
 const fs: typeof import("fs") = require("node:fs");
@@ -686,7 +687,7 @@ export class Winboat {
             await execAsync("docker volume rm winboat_data");
             console.info("Removed volume");
         } else {
-            const storageFolder = storage?.split(":").at(0) ?? null;
+            const storageFolder = storage ? splitHostContainerVolume(storage)?.host ?? null : null;
             if (storageFolder && fs.existsSync(storageFolder)) {
                 fs.rmSync(storageFolder, { recursive: true, force: true });
                 console.info(`Removed storage folder at ${storageFolder}`);

@@ -15,6 +15,26 @@ const crypto: typeof import("crypto") = require("node:crypto");
 const nodeFetch: typeof import("node-fetch").default = require("node-fetch");
 const logger = createLogger(path.join(WINBOAT_DIR, "install.log"));
 
+export type HostContainerVolume = {
+    host: string;
+    container: string;
+};
+
+/**
+ * Splits a Compose volume string into its host source and container target.
+ * The last colon is used as the separator so host paths containing colons
+ * (or mode suffixes like `:ro` / `:rw`) are handled correctly.
+ */
+export function splitHostContainerVolume(volume: string): HostContainerVolume | null {
+    const lastColon = volume.lastIndexOf(":");
+    if (lastColon <= 0) return null;
+
+    return {
+        host: volume.slice(0, lastColon),
+        container: volume.slice(lastColon + 1),
+    };
+}
+
 /**
  * Compose keeps `HOME` as a `${HOME}` placeholder so the container always follows the
  * user's home directory. Replace the concrete home prefix of a host path with that
@@ -347,7 +367,7 @@ function findStorageFolderPath(containerRuntime: ContainerManager): string | nul
     try {
         const compose = Winboat.readCompose(containerRuntime.composeFilePath);
         const storage = compose.services.windows.volumes.find(vol => vol.includes("/storage"));
-        const storageFolder = storage?.split(":").at(0) ?? null;
+        const storageFolder = splitHostContainerVolume(storage)?.host ?? null;
 
         // Legacy Docker named volume (e.g. "data:/storage") isn't a host path we can inspect directly
         if (!storageFolder || !path.isAbsolute(storageFolder)) return null;
