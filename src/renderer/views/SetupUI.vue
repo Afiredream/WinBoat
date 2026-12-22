@@ -949,9 +949,9 @@ const ramGB = ref(RECOMMENDED_VM_RAM_GB);
 const memoryInfo = ref<MemoryInfo>({ totalGB: 0, availableGB: 0 });
 const memoryInterval = ref<NodeJS.Timeout | null>(null);
 const diskSpaceGB = ref(32);
-const username = ref("winboat");
-const password = ref("");
-const confirmPassword = ref("");
+const username = ref("WinBoat");
+const password = ref("WinBoat");
+const confirmPassword = ref("WinBoat");
 const folderSharing = ref(false);
 const sharedFolderPath = ref("");
 const installState = ref<InstallStates>(InstallStates.IDLE);
@@ -973,9 +973,6 @@ onMounted(async () => {
         memoryInfo.value = await getMemoryInfo();
     }, 1000);
     console.log("Memory Info", memoryInfo.value);
-
-    username.value = os.userInfo().username;
-    console.log("Username", username.value);
 
     // Set default shared folder path to home directory
     sharedFolderPath.value = os.homedir();
@@ -1072,6 +1069,13 @@ const usernameErrors = computed(() => {
     // Only ASCII letters, numbers, and dashes are allowed
     if (!/^[a-zA-Z0-9-]+$/.test(username.value)) {
         errors.push("Must only contain ASCII letters, numbers, and dashes");
+    }
+
+    // Names reserved for built-in Windows accounts can't be used for the new user;
+    // the dockur/windows container rejects them when it starts
+    const reservedNames = ["administrator", "guest", "defaultaccount", "wdagutilityaccount", "wsiaccount", "none"];
+    if (reservedNames.includes(username.value.toLowerCase())) {
+        errors.push("This username is reserved for a built-in Windows account");
     }
 
     return errors;
