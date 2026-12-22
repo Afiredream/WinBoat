@@ -367,7 +367,7 @@ export class USBManager {
             assert("result" in response);
 
             // @ts-ignore property "result" already exists due to assert
-            return response.return.includes(`usb-host, id "${vendorId}:${productId}"`);
+            return response.return.includes(`usb-host, id "${this.#getQMPDeviceId(vendorId, productId)}"`);
         } catch (e) {
             logger.error(`There was an error checking whether USB device '${vendorId}:${productId}' exists`);
             logger.error(e);
@@ -392,7 +392,7 @@ export class USBManager {
         try {
             response = await this.#winboat.qmpMgr!.executeCommand("device_add", {
                 driver: "usb-host",
-                id: `${vendorid}:${productid}`, // TODO: get rid of this when we support multiple devices of the same kind
+                id: this.#getQMPDeviceId(vendorid, productid),
                 vendorid,
                 productid,
                 hostdevice: deviceBusPath,
@@ -410,7 +410,9 @@ export class USBManager {
     async #QMPRemoveDevice(vendorId: number, productId: number) {
         let response = null;
         try {
-            response = await this.#winboat.qmpMgr!.executeCommand("device_del", { id: `${vendorId}:${productId}` });
+            response = await this.#winboat.qmpMgr!.executeCommand("device_del", {
+                id: this.#getQMPDeviceId(vendorId, productId),
+            });
             assert("result" in response);
         } catch (e) {
             logger.error(`There was an error removing USB device '${vendorId}:${productId}'`);
@@ -418,6 +420,14 @@ export class USBManager {
             logger.error(`QMP response: ${JSON.stringify(response)}`);
         }
         logger.info("QMPRemoveDevice", vendorId, productId);
+    }
+
+    /**
+     * Builds the QEMU device id for a passed-through USB device. QEMU rejects
+     * device ids containing a colon, so the VID/PID pair is joined with a dash.
+     */
+    #getQMPDeviceId(vendorId: number, productId: number): string {
+        return `usb-${vendorId}-${productId}`;
     }
 }
 
