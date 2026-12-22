@@ -7,13 +7,13 @@
       <td>
         <h1 style="color: #7C86FF; margin: 0; font-size: 32px;">WinBoat</h1>
         <p style="color: oklch(90% 0 0); font-size: 14px; margin: 5px 0;">Windows for Penguins.<br>
-        Run Windows apps on 🐧 Linux with ✨ seamless integration</p>
+        在 🐧 Linux 上运行 Windows 应用，享受 ✨ 无缝集成</p>
       </td>
     </tr>
   </table>
 </div>
 
-## Screenshots
+## 截图
 
 <div align="center">
   <img src="gh_assets/features/feat_dash.png" alt="WinBoat Dashboard" width="45%">
@@ -21,119 +21,119 @@
   <img src="gh_assets/features/feat_native.png" alt="Native Windows" width="45%">
 </div>
 
-## ⚠️ Work in Progress ⚠️
+## ⚠️ 开发中的工作 ⚠️
 
-WinBoat is currently in beta, so expect to occasionally run into hiccups and bugs. You should be comfortable with some level of troubleshooting if you decide to try it, however we encourage you to give it a shot anyway.
+WinBoat 目前处于 beta 阶段，因此偶尔会遇到一些小故障和 bug。如果你决定尝试它，最好具备一定的问题排查能力，不过我们仍然鼓励你试一试。
 
-## Features
+## 功能特性
 
-- **🎨 Elegant Interface**: Sleek and intuitive interface that seamlessly integrates Windows into your Linux desktop environment, making it feel like a native experience
-- **📦 Automated Installs**: Simple installation process through our interface - pick your preferences & specs and let us handle the rest
-- **🚀 Run Any App**: If it runs on Windows, it can run on WinBoat. Enjoy the full range of Windows applications as native OS-level windows in your Linux environment
-- **🖥️ Full Windows Desktop**: Access the complete Windows desktop experience when you need it, or run individual apps seamlessly integrated into your Linux workflow
-- **📁 Filesystem Integration**: Your home directory is mounted in Windows, allowing easy file sharing between the two systems without any hassle
-- **✨ And many more**: Smartcard passthrough, resource monitoring, and more features being added regularly
+- **🎨 优雅的界面**：简洁直观的界面，无缝将 Windows 融入你的 Linux 桌面环境，带来原生般的体验
+- **📦 自动化安装**：通过界面即可完成简单的安装流程——选择你的偏好和配置，其余的交给我们处理
+- **🚀 运行任何应用**：只要能在 Windows 上运行，就能在 WinBoat 上运行。在 Linux 环境中以原生操作系统级窗口运行完整的 Windows 应用
+- **🖥️ 完整的 Windows 桌面**：需要时可以访问完整的 Windows 桌面体验，也可以将单个应用无缝集成到你的 Linux 工作流中
+- **📁 文件系统集成**：你的主目录会被挂载到 Windows 中，两个系统之间可以轻松共享文件
+- **✨ 更多功能**：智能卡直通、资源监控，以及持续增加的其他功能
 
-## How Does It Work?
+## 工作原理
 
-WinBoat is an Electron app which allows you to run Windows apps on Linux using a containerized approach. Windows runs as a VM inside a Docker/Podman container, we communicate with it using the [WinBoat Guest Server](https://github.com/TibixDev/winboat/tree/main/guest_server) to retrieve data we need from Windows. For compositing applications as native OS-level windows, we use FreeRDP together with Windows's RemoteApp protocol.
+WinBoat 是一个 Electron 应用，通过容器化方式让你在 Linux 上运行 Windows 应用。Windows 作为虚拟机运行在 Docker/Podman 容器中，我们通过 [WinBoat Guest Server](https://github.com/TibixDev/winboat/tree/main/guest_server) 与它通信，获取所需的 Windows 数据。为了将应用合成到原生操作系统级窗口，我们使用 FreeRDP 以及 Windows 的 RemoteApp 协议。
 
-## Prerequisites
+## 环境要求
 
-Before running WinBoat, ensure your system meets the following requirements:
+在运行 WinBoat 之前，请确保你的系统满足以下要求：
 
-- **RAM**: At least 4 GB of RAM
-- **CPU**: At least 2 CPU threads
-- **Storage**: At least 32 GB free space on the drive your selected install folder corresponds to
-- **Virtualization**: KVM enabled in BIOS/UEFI
-    - [How to enable virtualization](https://duckduckgo.com/?t=h_&q=how+to+enable+virtualization+in+%3Cmotherboard+brand%3E+bios&ia=web)
-- **In case of Docker:**
-  - **Docker**: Required for containerization
-      - [Installation Guide](https://docs.docker.com/engine/install/)
-      - **⚠️ NOTE:** Docker Desktop is **not** supported, you will run into issues if you use it
-  - **Docker Compose v2**: Required for compatibility with docker-compose.yml files
-      - [Installation Guide](https://docs.docker.com/compose/install/#plugin-linux-only)
-  - **Docker User Group**: Add your user to the `docker` group
-      - [Setup Instructions](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
-- **In case of Podman:**
-  - **Podman**: Required for containerization
-      - [Installation Guide](https://podman.io/docs/installation#installing-on-linux)
-      - On Debian/Ubuntu and forks, the Podman version installed with `apt install` could be too old. Make sure you have **Version 4.x.x** or higher to ensure the installation completes successfully.
-  - **Podman Compose**: Required for compatibility with podman-compose.yml files
-      - [Installation Guide](https://github.com/containers/podman-compose?tab=readme-ov-file#installation)
-- **FreeRDP**: Required for remote desktop connection (Please make sure you have **Version 3.x.x** with sound support included)
-    - [Installation Guide](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds)
-- [OPTIONAL] **Kernel Modules**: The `iptables` / `nftables` kernel modules can be loaded for better network performance, but this is not obligatory in newer versions of WinBoat
-    - [Module loading instructions](https://rentry.org/rmfq2e5e)
+- **内存**：至少 4 GB 内存
+- **CPU**：至少 2 个 CPU 线程
+- **存储**：与你所选安装文件夹对应的磁盘至少需要 32 GB 可用空间
+- **虚拟化**：在 BIOS/UEFI 中启用 KVM
+    - [如何启用虚拟化](https://duckduckgo.com/?t=h_&q=how+to+enable+virtualization+in+%3Cmotherboard+brand%3E+bios&ia=web)
+- **使用 Docker 时：**
+  - **Docker**：容器化所必需
+      - [安装指南](https://docs.docker.com/engine/install/)
+      - **⚠️ 注意：** 不支持 Docker Desktop，使用它会导致问题
+  - **Docker Compose v2**：兼容 docker-compose.yml 文件所必需
+      - [安装指南](https://docs.docker.com/compose/install/#plugin-linux-only)
+  - **Docker 用户组**：将你的用户加入 `docker` 组
+      - [设置说明](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
+- **使用 Podman 时：**
+  - **Podman**：容器化所必需
+      - [安装指南](https://podman.io/docs/installation#installing-on-linux)
+      - 在 Debian/Ubuntu 及其衍生版上，通过 `apt install` 安装的 Podman 版本可能过旧。请确保版本为 **4.x.x** 或更高，以保证安装顺利完成。
+  - **Podman Compose**：兼容 podman-compose.yml 文件所必需
+      - [安装指南](https://github.com/containers/podman-compose?tab=readme-ov-file#installation)
+- **FreeRDP**：远程桌面连接所必需（请确保安装 **3.x.x** 版本并包含音频支持）
+    - [安装指南](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds)
+- [可选] **内核模块**：可以加载 `iptables` / `nftables` 内核模块以获得更好的网络性能，但在较新版本的 WinBoat 中并非必须
+    - [模块加载说明](https://rentry.org/rmfq2e5e)
 
-## Downloading
+## 下载
 
-You can download the latest Linux builds under the [Releases](https://github.com/TibixDev/winboat/releases) tab. We currently offer four variants:
+你可以在 [Releases](https://github.com/TibixDev/winboat/releases) 页面下载最新的 Linux 构建版本。目前提供以下四种变体：
 
-- **AppImage:** A popular & portable app format which should run fine on most distributions
-- **Unpacked:** The raw unpacked files, simply run the executable (`linux-unpacked/winboat`)
-- **.deb:** The intended format for Debian based distributions
-- **.rpm:** The intended format for Fedora based distributions
+- **AppImage：** 一种流行且便携的应用格式，在大多数发行版上都能正常运行
+- **Unpacked：** 未打包的原始文件，直接运行可执行文件即可（`linux-unpacked/winboat`）
+- **.deb：** 面向基于 Debian 发行版的格式
+- **.rpm：** 面向基于 Fedora 发行版的格式
 - **Nix (Nixpkgs)**
-    1. Add the winboat package to your config (ensure using nixpkgs-unstable)
-    using `environment.systemPackages = [pkgs.winboat];` or `home.packages = [pkgs.winboat];` if using home manager.
-    2. Add the following lines to your nix configuration
+    1. 将 winboat 包添加到你的配置中（请确保使用 nixpkgs-unstable）
+    使用 `environment.systemPackages = [pkgs.winboat];`，如果使用 home manager 则使用 `home.packages = [pkgs.winboat];`。
+    2. 在你的 Nix 配置中添加以下几行
     ```nix
     virtualisation.docker.enable = true;
     users.users.{yourUser}.extraGroups = ["docker"];
     ```
-## Known Issues About Container Runtimes
+## 容器运行时的已知问题
 
-- Docker Desktop is **unsupported** for now
-- USB passthrough via Podman is currently **unsupported**
+- 目前**不支持** Docker Desktop
+- 目前通过 Podman 的 USB 直通**不支持**
 
-## Building WinBoat
+## 构建 WinBoat
 
-- For building you need to have Bun and Go installed on your system
-- Clone the repo (`git clone https://github.com/TibixDev/WinBoat`)
-- Install the dependencies (`bun i`)
-- Build the app and the guest server using `bun run build:linux-gs`
-- You can now find the built app under `dist` with an AppImage and an Unpacked variant
+- 构建需要你的系统上安装 Bun 和 Go
+- 克隆仓库（`git clone https://github.com/TibixDev/WinBoat`）
+- 安装依赖（`bun i`）
+- 使用 `bun run build:linux-gs` 构建应用和 guest server
+- 现在你可以在 `dist` 下找到构建好的应用，包含 AppImage 和 Unpacked 两种变体
 
-## Running WinBoat in development mode
+## 在开发模式下运行 WinBoat
 
-- Make sure you meet the [prerequisites](#prerequisites)
-- Additionally, for development you need to have Bun and Go installed on your system
-- Clone the repo (`git clone https://github.com/TibixDev/WinBoat`)
-- Install the dependencies (`bun i`)
-- Build the guest server (`bun run build:gs`)
-- Run the app (`bun run dev`)
+- 确保你满足[环境要求](#环境要求)
+- 此外，开发时你需要在系统上安装 Bun 和 Go
+- 克隆仓库（`git clone https://github.com/TibixDev/WinBoat`）
+- 安装依赖（`bun i`）
+- 构建 guest server（`bun run build:gs`）
+- 运行应用（`bun run dev`）
 
-## Contributing
+## 贡献
 
-Contributions are welcome! Whether it's bug fixes, feature improvements, or documentation updates, we appreciate your help making WinBoat better.
+欢迎贡献！无论是 bug 修复、功能改进还是文档更新，我们都感谢你帮助 WinBoat 变得更好。
 
-**Please note**: We maintain a focus on technical contributions only. Pull requests containing political/sexual content, or other sensitive/controversial topics will not be accepted. Let's keep things focused on making great software! 🚀
+**请注意**：我们只专注于技术贡献。包含政治/色情内容或其他敏感/有争议话题的 Pull Request 将不会被接受。让我们把注意力集中在打造优秀的软件上！🚀
 
-Feel free to:
+欢迎：
 
-- Report bugs and issues
-- Submit feature requests
-- Contribute code improvements
-- Help with documentation
-- Share feedback and suggestions
+- 报告 bug 和问题
+- 提交功能请求
+- 贡献代码改进
+- 帮助改进文档
+- 分享反馈和建议
 
-Check out our issues page to get started, or feel free to open a new issue if you've found something that needs attention.
+请查看我们的 issues 页面开始，或者如果你发现了需要关注的问题，欢迎打开新的 issue。
 
-## License
+## 许可证
 
-WinBoat is licensed under the [MIT](https://github.com/TibixDev/winboat/blob/main/LICENSE) license
+WinBoat 基于 [MIT](https://github.com/TibixDev/winboat/blob/main/LICENSE) 许可证授权
 
-## Inspiration / Alternatives
+## 灵感 / 替代项目
 
-These past few years some cool projects have surfaced with similar concepts, some of which we've also taken inspirations from.\
-They're awesome and you should check them out:
+过去几年出现了一些概念相似的很酷的项目，我们也从中获得了一些灵感。\
+它们非常棒，值得你去看看：
 
 - [WinApps](https://github.com/winapps-org/winapps)
 - [Cassowary](https://github.com/casualsnek/cassowary)
-- [dockur/windows](https://github.com/dockur/windows) (🌟 Also used in WinBoat)
+- [dockur/windows](https://github.com/dockur/windows)（🌟 也用于 WinBoat）
 
-## Socials & Contact
+## 社交媒体与联系
 
 - [![Website](https://img.shields.io/badge/Website-winboat.app-blue?style=flat&logo=googlechrome&logoColor=white)](https://www.winboat.app/)
 - [![Twitter](https://img.shields.io/badge/Twitter-@winboat__app-1DA1F2?style=flat&logo=x&logoColor=white)](https://x.com/winboat_app)
@@ -143,7 +143,7 @@ They're awesome and you should check them out:
 - [![Email](https://img.shields.io/badge/Email-staff@winboat.app-D14836?style=flat&logo=gmail&logoColor=white)](mailto:staff@winboat.app)
 - [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/TibixDev/winboat)
 
-## Star History
+## Star 历史
 
 <a href="https://www.star-history.com/?repos=winboat-org%2Fwinboat&type=date&legend=top-left">
  <picture>
