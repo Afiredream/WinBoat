@@ -668,7 +668,7 @@
                                     type="text"
                                     placeholder="Select Folder to Share"
                                     readonly
-                                    :value="sharedFolderPath"
+                                    :value="sharedFolderDisplay"
                                     class="!max-w-full w-[300px] rounded-r-none"
                                 >
                                     <x-icon href="#folder"></x-icon>
@@ -967,6 +967,13 @@ const confirmPassword = ref("WinBoat");
 const folderSharing = ref(false);
 const sharedFolderPath = ref("");
 const sharedFolderMode = ref<"home" | "pwd" | "custom">("home");
+const sharedFolderDisplay = computed(() =>
+    sharedFolderMode.value === "home"
+        ? "${HOME}"
+        : sharedFolderMode.value === "pwd"
+          ? "${PWD}"
+          : sharedFolderPath.value,
+);
 const installState = ref<InstallStates>(InstallStates.IDLE);
 const preinstallMsg = ref("");
 const containerRuntime = ref(ContainerRuntimes.DOCKER);
@@ -988,8 +995,8 @@ onMounted(async () => {
     console.log("Memory Info", memoryInfo.value);
 
     // Default shared folder path: choose between HOME and PWD
-    sharedFolderPath.value = os.homedir();
     sharedFolderMode.value = "home";
+    sharedFolderPath.value = "${HOME}";
 });
 
 onUnmounted(() => {
@@ -1015,7 +1022,7 @@ watch(currentStep, step => {
 watch(folderSharing, (newValue) => {
     if (newValue && !sharedFolderPath.value) {
         sharedFolderMode.value = "home";
-        sharedFolderPath.value = os.homedir();
+        sharedFolderPath.value = "${HOME}";
     }
 });
 
@@ -1206,7 +1213,7 @@ const installFolderDiskSpaceGB = computedAsync(async () => {
 
 function setSharedFolderMode(mode: "home" | "pwd") {
     sharedFolderMode.value = mode;
-    sharedFolderPath.value = mode === "home" ? os.homedir() : process.env.PWD || os.homedir();
+    sharedFolderPath.value = mode === "home" ? "${HOME}" : "${PWD}";
 }
 
 function selectSharedFolder() {
