@@ -652,6 +652,17 @@
 
                         <div v-if="folderSharing" class="flex flex-col gap-2 my-4">
                             <label class="text-sm text-neutral-400">Shared Folder Location</label>
+                            <div class="flex flex-row items-center gap-2">
+                                <x-button
+                                    :toggled="sharedFolderMode === 'home'"
+                                    @click="setSharedFolderMode('home')"
+                                >
+                                    HOME
+                                </x-button>
+                                <x-button :toggled="sharedFolderMode === 'pwd'" @click="setSharedFolderMode('pwd')">
+                                    PWD
+                                </x-button>
+                            </div>
                             <div class="flex flex-row items-center">
                                 <x-input
                                     type="text"
@@ -849,6 +860,7 @@ import { ContainerRuntimes, getContainerSpecs, type ContainerSpecs } from "../li
 import { WinboatConfig } from "../lib/config";
 
 const path: typeof import("path") = require("node:path");
+const process: typeof import("process") = require("node:process");
 const electron: typeof import("electron") = require("electron").remote || require("@electron/remote");
 const fs: typeof import("fs") = require("node:fs");
 const os: typeof import("os") = require("node:os");
@@ -940,8 +952,8 @@ const specs = ref<Specs>({ ...defaultSpecs });
 const currentStepIdx = ref(0);
 const currentStep = computed(() => steps[currentStepIdx.value]);
 const installFolder = ref(path.join(os.homedir(), "winboat"));
-const windowsVersion = ref<WindowsVersionKey>("11");
-const windowsLanguage = ref("English");
+const windowsVersion = ref<WindowsVersionKey>("10");
+const windowsLanguage = ref("Chinese");
 const customIsoPath = ref("");
 const customIsoFileName = ref("");
 const cpuCores = ref(2);
@@ -954,6 +966,7 @@ const password = ref("WinBoat");
 const confirmPassword = ref("WinBoat");
 const folderSharing = ref(false);
 const sharedFolderPath = ref("");
+const sharedFolderMode = ref<"home" | "pwd" | "custom">("home");
 const installState = ref<InstallStates>(InstallStates.IDLE);
 const preinstallMsg = ref("");
 const containerRuntime = ref(ContainerRuntimes.DOCKER);
@@ -974,8 +987,9 @@ onMounted(async () => {
     }, 1000);
     console.log("Memory Info", memoryInfo.value);
 
-    // Set default shared folder path to home directory
+    // Default shared folder path: choose between HOME and PWD
     sharedFolderPath.value = os.homedir();
+    sharedFolderMode.value = "home";
 });
 
 onUnmounted(() => {
@@ -1000,6 +1014,7 @@ watch(currentStep, step => {
 // Watch for when folder sharing is enabled and set default path
 watch(folderSharing, (newValue) => {
     if (newValue && !sharedFolderPath.value) {
+        sharedFolderMode.value = "home";
         sharedFolderPath.value = os.homedir();
     }
 });
@@ -1128,8 +1143,8 @@ function selectIsoFile() {
 function deselectIsoFile() {
     customIsoPath.value = "";
     customIsoFileName.value = "";
-    windowsLanguage.value = "English";
-    windowsVersion.value = "11";
+    windowsLanguage.value = "Chinese";
+    windowsVersion.value = "10";
 }
 
 function selectInstallFolder() {
@@ -1189,6 +1204,11 @@ const installFolderDiskSpaceGB = computedAsync(async () => {
     return freeGB;
 });
 
+function setSharedFolderMode(mode: "home" | "pwd") {
+    sharedFolderMode.value = mode;
+    sharedFolderPath.value = mode === "home" ? os.homedir() : process.env.PWD || os.homedir();
+}
+
 function selectSharedFolder() {
     electron.dialog
         .showOpenDialog({
@@ -1198,6 +1218,7 @@ function selectSharedFolder() {
         })
         .then(result => {
             if (!result.canceled && result.filePaths.length > 0) {
+                sharedFolderMode.value = "custom";
                 sharedFolderPath.value = result.filePaths[0];
             }
         });

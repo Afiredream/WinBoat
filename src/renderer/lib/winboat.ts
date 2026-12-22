@@ -264,25 +264,35 @@ export class Winboat {
 
         // This is a special interval which will never be destroyed
         setInterval(async () => {
-            const _containerStatus = await this.containerMgr!.getStatus();
-
-            if (_containerStatus !== this.containerStatus.value) {
-                // ERROR is explicitly set, so don't overwrite it from periodic polling.
-                // Keep it until the next user action.
-                if (this.containerStatus.value !== ContainerStatus.ERROR) {
-                    this.containerStatus.value = _containerStatus;
-                    logger.info(`Winboat Container state changed to ${_containerStatus}`);
-
-                    if (_containerStatus === ContainerStatus.RUNNING) {
-                        await this.createAPIIntervals();
-                    } else {
-                        await this.destroyAPIIntervals();
-                    }
-                }
-            }
+            await this.refreshContainerStatus();
         }, 1000);
 
         this.appMgr = new AppManager();
+
+        // Try to load the container right away on every renderer start
+        void this.refreshContainerStatus();
+    }
+
+    /**
+     * Checks the container status and syncs the API intervals with it.
+     */
+    async refreshContainerStatus() {
+        const _containerStatus = await this.containerMgr!.getStatus();
+
+        if (_containerStatus !== this.containerStatus.value) {
+            // ERROR is explicitly set, so don't overwrite it from periodic polling.
+            // Keep it until the next user action.
+            if (this.containerStatus.value !== ContainerStatus.ERROR) {
+                this.containerStatus.value = _containerStatus;
+                logger.info(`Winboat Container state changed to ${_containerStatus}`);
+
+                if (_containerStatus === ContainerStatus.RUNNING) {
+                    await this.createAPIIntervals();
+                } else {
+                    await this.destroyAPIIntervals();
+                }
+            }
+        }
     }
 
     /**
