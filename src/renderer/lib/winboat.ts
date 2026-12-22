@@ -270,8 +270,9 @@ export class Winboat {
 
         this.appMgr = new AppManager();
 
-        // Try to load the container right away on every renderer start
-        void this.refreshContainerStatus();
+        // Always recreate the container from its compose file on every renderer start,
+        // without deleting any data (volumes/bind mounts are preserved)
+        void this.recreateContainerOnStartup();
     }
 
     /**
@@ -498,17 +499,40 @@ export class Winboat {
     }
 
     /**
-     * Recreates the WinBoat container from its existing compose file.
+     * Recreates the WinBoat container from its existing compose file without
+     * deleting any data (the storage folder / named volume stays untouched).
      * This is used to recover from a stale/malfunctioning container, e.g. one
      * that references a passed-through USB device that no longer exists on
      * the host, which prevents it from being started normally.
      * @note Mirrors the manual workaround of `container rm` + `compose up`.
      */
     async recreateContainer() {
-        logger.warn("[recreateContainer] Recreating WinBoat container from its compose file...");
+        logger.warn("[recreateContainer] Recreating WinBoat container from its compose file (keeping data)...");
+        // `remove()` only removes the container itself; volumes and bind mounts are kept
         await this.containerMgr!.remove();
         await this.containerMgr!.compose("up");
         logger.info("[recreateContainer] Successfully recreated WinBoat container");
+    }
+
+    /**
+     * Called once per renderer start: always recreate the container from the
+     * compose file (without deleting data) so a fresh container is used every
+     * time the frontend starts.
+     */
+    async recreateContainerOnStartup() {
+        if (this.containerActionLoading.value) return;
+        this.containerActionLoading.value = true;
+
+        try {
+            await this.recreateContainer();
+        } catch (e) {
+            logger.error("[recreateContainerOnStartup] Failed to recreate WinBoat container on startup");
+            logger.error(e);
+            this.containerStatus.value = ContainerStatus.ERROR;
+        } finally {
+            this.containerActionLoading.value = false;
+            await this.refreshContainerStatus();
+        }
     }
 
     async startContainer() {
