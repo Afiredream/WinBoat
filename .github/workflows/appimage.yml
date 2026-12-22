@@ -37,6 +37,8 @@ jobs:
                   cache-dependency-path: "guest_server/go.sum"
             - name: Install dependencies
               run: bun ci
+            - name: Add node_modules/.bin to PATH
+              run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
             - name: Build guest server and app (x64)
               run: bash build-guest-server.sh && bun scripts/build.ts && electron-builder --linux AppImage --x64
               env:
@@ -81,6 +83,8 @@ jobs:
                   cache-dependency-path: "guest_server/go.sum"
             - name: Install dependencies
               run: bun ci
+            - name: Add node_modules/.bin to PATH
+              run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
             - name: Build guest server and app (x64)
               run: bash build-guest-server.sh && bun scripts/build.ts && electron-builder --linux AppImage --x64
               env:
