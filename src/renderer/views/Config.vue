@@ -1,13 +1,13 @@
 <template>
     <div class="flex flex-col gap-10 overflow-x-hidden" :class="{ hidden: !maxNumCores }">
         <div>
-            <x-label class="mb-4 text-neutral-300">Container</x-label>
+            <x-label class="mb-4 text-neutral-300">容器</x-label>
             <div class="flex flex-col gap-4">
                 <!-- RAM Allocation -->
                 <ConfigCard
                     icon="game-icons:ram"
-                    title="RAM Allocation"
-                    desc="How many gigabytes of RAM are allocated to the Windows virtual machine"
+                    title="内存分配"
+                    desc="分配给 Windows 虚拟机的内存大小（GB）"
                     type="number"
                     unit="GB"
                     :min="MIN_VM_RAM_GB"
@@ -18,10 +18,10 @@
                 <!-- CPU Cores -->
                 <ConfigCard
                     icon="solar:cpu-bold"
-                    title="CPU Cores"
-                    desc="How many CPU Cores are allocated to the Windows virtual machine"
+                    title="CPU 核心数"
+                    desc="分配给 Windows 虚拟机的 CPU 核心数"
                     type="number"
-                    unit="Cores"
+                    unit="核心"
                     :min="2"
                     :max="maxNumCores"
                     v-model:value="numCores"
@@ -30,13 +30,14 @@
                 <!-- Shared Folder -->
                 <ConfigCard
                     icon="fluent:folder-link-32-filled"
-                    title="Shared Folder"
+                    title="共享文件夹"
                     type="switch"
                     v-model:value="shareFolder"
                 >
                     <template v-slot:desc>
-                        If enabled, you will be able to access your selected folder within Windows under
+                        启用后，你可以在 Windows 中通过
                         <span class="font-mono bg-neutral-700 rounded-md px-1 py-0.5">Network\host.lan</span>
+                        访问所选文件夹
                     </template>
                 </ConfigCard>
 
@@ -44,27 +45,27 @@
                 <ConfigCard
                     v-if="shareFolder"
                     icon="mdi:folder-cog"
-                    title="Shared Folder Location"
+                    title="共享文件夹位置"
                     type="custom"
                 >
                     <template v-slot:desc>
                         <span v-if="sharedFolderPath">
-                            Currently sharing: <span class="font-mono bg-neutral-700 rounded-md px-1 py-0.5">{{ sharedFolderPath }}</span>
+                            当前共享： <span class="font-mono bg-neutral-700 rounded-md px-1 py-0.5">{{ sharedFolderPath }}</span>
                         </span>
                         <span v-else>
-                            Select a folder to share with Windows
+                            选择要与 Windows 共享的文件夹
                         </span>
                     </template>
                     <x-button @click="selectSharedFolder">
-                        Browse
+                        浏览
                     </x-button>
                 </ConfigCard>
 
                 <!-- Auto Start Container -->
                 <ConfigCard
                     icon="clarity:power-solid"
-                    title="Auto Start Container"
-                    desc="If enabled, the Windows container will automatically be started when the system boots up"
+                    title="自动启动容器"
+                    desc="启用后，系统启动时会自动启动 Windows 容器"
                     type="switch"
                     v-model:value="autoStartContainer"
                 />
@@ -80,13 +81,13 @@
                     @click="saveCompose()"
                     class="w-24"
                 >
-                    <span v-if="!isApplyingChanges || isUpdatingUSBPrerequisites">Save</span>
+                    <span v-if="!isApplyingChanges || isUpdatingUSBPrerequisites">保存</span>
                     <x-throbber v-else class="w-10"></x-throbber>
                 </x-button>
             </div>
         </div>
         <div v-show="wbConfig.config.experimentalFeatures">
-            <x-label class="mb-4 text-neutral-300">Devices</x-label>
+            <x-label class="mb-4 text-neutral-300">设备</x-label>
             <div class="flex flex-col gap-4">
                 <!-- USB Passthrough -->
                 <x-card
@@ -96,8 +97,8 @@
                         <div class="flex flex-row gap-2 items-center mb-2">
                             <Icon class="inline-flex text-violet-400 size-8" icon="fluent:tv-usb-24-filled"></Icon>
                             <h1 class="my-0 text-lg font-semibold">
-                                USB Passthrough
-                                <span class="bg-violet-500 rounded-full px-3 py-0.5 text-sm ml-2"> Experimental </span>
+                                USB 直通
+                                <span class="bg-violet-500 rounded-full px-3 py-0.5 text-sm ml-2"> 实验性 </span>
                             </h1>
                         </div>
 
@@ -107,7 +108,7 @@
                             >
                                 <Icon class="inline-flex text-yellow-500 size-8" icon="clarity:warning-solid"></Icon>
                                 <h1 class="my-0 text-base font-normal text-yellow-200">
-                                    We need to update your Compose in order to use this feature!
+                                    需要先更新 Compose 配置才能使用此功能！
                                 </h1>
 
                                 <x-button
@@ -119,7 +120,7 @@
                                         class="ext-lg font-normal text-yellow-200"
                                         v-if="!isUpdatingUSBPrerequisites"
                                     >
-                                        Update
+                                        更新
                                     </x-label>
 
                                     <x-throbber v-else class="w-8 text-yellow-300"></x-throbber>
@@ -132,7 +133,7 @@
                             >
                                 <Icon class="inline-flex text-yellow-500 size-8" icon="clarity:warning-solid"></Icon>
                                 <h1 class="my-0 text-base font-normal text-yellow-200">
-                                    USB Passthrough is not yet supported while using Podman as the container runtime.
+                                    使用 Podman 作为容器运行时暂不支持 USB 直通。
                                 </h1>
                             </x-card>
                         </template>
@@ -147,7 +148,7 @@
                                 class="text-neutral-400 text-[0.9rem] !pt-0 !mt-0"
                                 v-if="usbManager.ptDevices.value.length == 0"
                             >
-                                Press the button below to add USB devices to your passthrough list
+                                按下方按钮将 USB 设备添加到直通列表
                             </x-label>
                             <TransitionGroup name="devices" tag="x-box" class="flex-col gap-2 mt-4">
                                 <x-card
@@ -177,10 +178,8 @@
                                             <span
                                                 class="absolute bottom-5 z-50 w-[320px] bg-neutral-800/90 backdrop-blur-sm text-xs text-gray-300 rounded-lg shadow-lg px-3 py-2 hidden group-hover:block transition-opacity duration-200 pointer-events-none"
                                             >
-                                                This device appears to be using the MTP protocol, which is known for
-                                                being problematic. Some Desktop Environments automatically mount MTP
-                                                devices, which in turn causes WinBoat to not be able to pass the device
-                                                through.
+                                                此设备似乎使用 MTP 协议，该协议存在已知问题。部分桌面环境会自动挂载 MTP
+                                                设备，导致 WinBoat 无法直通该设备。
                                             </span>
                                         </span>
 
@@ -192,7 +191,7 @@
                                             <span
                                                 class="absolute bottom-5 z-50 w-[320px] bg-neutral-800/90 backdrop-blur-sm text-xs text-gray-300 rounded-lg shadow-lg px-3 py-2 hidden group-hover:block transition-opacity duration-200 pointer-events-none"
                                             >
-                                                This device is currently not connected.
+                                                此设备当前未连接。
                                             </span>
                                         </span>
 
@@ -215,7 +214,7 @@
                                 @click="refreshAvailableDevices()"
                             >
                                 <x-icon href="#add"></x-icon>
-                                <x-label>Add Device</x-label>
+                                <x-label>添加设备</x-label>
                                 <TransitionGroup ref="usbMenu" name="menu" tag="x-menu" class="max-h-52">
                                     <x-menuitem
                                         v-for="(device, k) of availableDevices as Device[]"
@@ -225,7 +224,7 @@
                                         <x-label>{{ usbManager.stringifyDevice(device) }}</x-label>
                                     </x-menuitem>
                                     <x-menuitem v-if="availableDevices.length === 0" disabled>
-                                        <x-label>No available devices</x-label>
+                                        <x-label>没有可用设备</x-label>
                                     </x-menuitem>
                                 </TransitionGroup>
                             </x-button>
@@ -245,8 +244,8 @@
                         <div class="flex flex-row gap-2 items-center mb-2">
                             <Icon class="inline-flex text-violet-400 size-8" icon="fluent:tv-24-filled"></Icon>
                             <h1 class="my-0 text-lg font-semibold">
-                                FreeRDP Arguments
-                                <span class="bg-blue-500 rounded-full px-3 py-0.5 text-sm ml-2"> Advanced </span>
+                                FreeRDP 参数
+                                <span class="bg-blue-500 rounded-full px-3 py-0.5 text-sm ml-2"> 高级 </span>
                             </h1>
                         </div>
 
@@ -254,8 +253,7 @@
                             v-if="wbConfig.config.rdpArgs.length == 0"
                             class="text-neutral-400 text-[0.9rem] !pt-0 !mt-0"
                         >
-                            Press the buttons below to add arguments to FreeRDP, you can choose to either add a new
-                            argument or modify an existing one to your liking via replacement
+                            按下方按钮为 FreeRDP 添加参数；你可以添加新参数，也可以通过替换修改现有参数
                         </x-label>
                         <TransitionGroup name="devices" tag="x-box" class="flex-col gap-2 mt-4">
                             <x-card
@@ -271,7 +269,7 @@
                                         :value="arg.original"
                                         @input="(e: any) => (arg.original = e.target.value)"
                                     >
-                                        <x-label>Original Argument</x-label>
+                                        <x-label>原参数</x-label>
                                     </x-input>
                                     <x-input
                                         type="text"
@@ -280,7 +278,7 @@
                                         :value="arg.newArg"
                                         @input="(e: any) => (arg.newArg = e.target.value)"
                                     >
-                                        <x-label>New Argument</x-label>
+                                        <x-label>新参数</x-label>
                                     </x-input>
                                 </div>
                                 <x-button
@@ -297,14 +295,14 @@
                                 @click="wbConfig.config.rdpArgs.push({ newArg: '', isReplacement: false })"
                             >
                                 <x-icon href="#add"></x-icon>
-                                <x-label>Add Argument</x-label>
+                                <x-label>添加参数</x-label>
                             </x-button>
                             <x-button
                                 class="!bg-gradient-to-tl from-yellow-400/20 shadow-md shadow-yellow-950/20 to-transparent hover:from-yellow-400/30 transition"
                                 @click="wbConfig.config.rdpArgs.push({ newArg: '', original: '', isReplacement: true })"
                             >
                                 <Icon class="inline-flex size-6" icon="codex:replace" />
-                                <x-label>Replace Argument</x-label>
+                                <x-label>替换参数</x-label>
                             </x-button>
                         </div>
                     </div>
@@ -312,14 +310,14 @@
             </div>
         </div>
         <div>
-            <x-label class="mb-4 text-neutral-300">General</x-label>
+            <x-label class="mb-4 text-neutral-300">常规</x-label>
             <div class="flex flex-col gap-4">
                 <!-- Display Scaling -->
                 <ConfigCard
                     class="relative z-10"
                     icon="uil:scaling-right"
-                    title="Display Scaling"
-                    desc="Controls how large the display scaling is."
+                    title="显示缩放"
+                    desc="控制显示缩放比例。"
                     type="dropdown"
                     unit="%"
                     :options="[Number(100), 140, 180]"
@@ -329,8 +327,8 @@
                 <!-- Application Scaling -->
                 <ConfigCard
                     icon="uil:apps"
-                    title="Application Scaling"
-                    desc="Controls how large the application scaling is.."
+                    title="应用缩放"
+                    desc="控制应用缩放比例。"
                     type="number"
                     :step="10"
                     :min="100"
@@ -342,23 +340,21 @@
                 <ConfigCard
                     class="relative z-10"
                     icon="uil:monitor"
-                    title="Multi-Monitor Support"
+                    title="多显示器支持"
                     type="dropdown"
                     :options="Object.values(MultiMonitorMode)"
                     v-model:value="wbConfig.config.multiMonitor"
                 >
                     <template v-slot:desc>
-                        Controls how multiple monitors are handled. MultiMon creates separate displays for each
-                        monitor, while Span stretches the display across all monitors. Note: Span or MultiMon may
-                        work better depending on your setup.
+                        控制如何处理多个显示器。MultiMon 会为每个显示器创建单独的显示，Span 会将显示跨所有显示器拉伸。注意：根据你的配置，Span 或 MultiMon 效果可能不同。
                     </template>
                 </ConfigCard>
 
                 <!-- Smartcard Passthrough -->
                 <ConfigCard
                     icon="game-icons:swipe-card"
-                    title="Smartcard Passthrough"
-                    desc="If enabled, your smartcard readers will be passed to Windows when you start an app"
+                    title="智能卡直通"
+                    desc="启用后，启动应用时智能卡读卡器会直通给 Windows"
                     type="switch"
                     v-model:value="wbConfig.config.smartcardEnabled"
                 >
@@ -367,8 +363,8 @@
                 <!-- RDP Monitoring -->
                 <ConfigCard
                     icon="fluent:remote-16-filled"
-                    title="RDP Monitoring"
-                    desc="If enabled, a banner will appear when the RDP session is connected (may cause high CPU usage, disable if you notice performance issues)"
+                    title="RDP 监控"
+                    desc="启用后，RDP 会话连接时会显示横幅（可能占用较高 CPU，如遇性能问题请关闭）"
                     type="switch"
                     v-model:value="wbConfig.config.rdpMonitoringEnabled"
                 />
@@ -382,8 +378,8 @@
                 <!-- Experimental Features -->
                 <ConfigCard
                     icon="streamline-ultimate:lab-tube-experiment"
-                    title="Experimental Features"
-                    desc="If enabled, you'll have access to experimental features that may not be stable or complete"
+                    title="实验性功能"
+                    desc="启用后可使用可能不稳定或尚未完成的实验性功能"
                     type="switch"
                     v-model:value="wbConfig.config.experimentalFeatures"
                     @toggle="toggleExperimentalFeatures"
@@ -392,8 +388,8 @@
                 <!-- Advanced Settings -->
                 <ConfigCard
                     icon="mdi:administrator"
-                    title="Advanced Settings"
-                    desc="If enabled, you'll have access to advanced settings that may prevent WinBoat from working if misconfigured"
+                    title="高级设置"
+                    desc="启用后可使用高级设置，配置错误可能导致 WinBoat 无法工作"
                     type="switch"
                     v-model:value="wbConfig.config.advancedFeatures"
                 />
@@ -401,8 +397,8 @@
                 <!-- Disable Animations -->
                 <ConfigCard
                     icon="mdi:animation-outline"
-                    title="Disable Animations"
-                    desc="If enabled, all animations in the UI will be disabled (useful when GPU acceleration isn't working well)"
+                    title="禁用动画"
+                    desc="启用后界面中的所有动画都会被禁用（在 GPU 加速不理想时有用）"
                     type="switch"
                     v-model:value="wbConfig.config.disableAnimations"
                 />
@@ -410,11 +406,10 @@
         </div>
 
         <div>
-            <x-label class="mb-4 text-neutral-300">Danger Zone</x-label>
+            <x-label class="mb-4 text-neutral-300">危险区域</x-label>
             <x-card class="flex flex-col py-3 my-0 mb-6 w-full backdrop-blur-xl backdrop-brightness-150 bg-red-500/10">
                 <h1 class="my-0 text-lg font-normal text-red-300">
-                    ⚠️ <span class="font-bold">WARNING:</span> All actions here are potentially destructive, proceed at
-                    your own caution!
+                    ⚠️ <span class="font-bold">警告：</span> 此处所有操作都可能具有破坏性，请谨慎操作！
                 </h1>
             </x-card>
             <div></div>
@@ -426,10 +421,10 @@
                 <Icon v-if="resetQuestionCounter < 3" icon="mdi:bomb" class="size-8"></Icon>
                 <x-throbber v-else class="size-8"></x-throbber>
 
-                <span v-if="resetQuestionCounter === 0">Reset Winboat & Remove VM</span>
-                <span v-else-if="resetQuestionCounter === 1">Are you sure? This action cannot be undone.</span>
-                <span v-else-if="resetQuestionCounter === 2">One final check, are you ABSOLUTELY sure?</span>
-                <span v-else-if="resetQuestionCounter === 3">Resetting Winboat...</span>
+                <span v-if="resetQuestionCounter === 0">重置 WinBoat 并移除虚拟机</span>
+                <span v-else-if="resetQuestionCounter === 1">确定吗？此操作无法撤销。</span>
+                <span v-else-if="resetQuestionCounter === 2">最后确认，你确定吗？</span>
+                <span v-else-if="resetQuestionCounter === 3">正在重置 WinBoat...</span>
             </x-button>
         </div>
     </div>
@@ -578,7 +573,7 @@ async function saveCompose() {
 function selectSharedFolder() {
     electron.dialog
         .showOpenDialog({
-            title: "Select Folder to Share",
+            title: "选择要共享的文件夹",
             properties: ["openDirectory"],
             defaultPath: sharedFolderPath.value || os.homedir(),
         })
@@ -632,19 +627,19 @@ const errors = computed(() => {
     let errCollection: string[] = [];
 
     if (!numCores.value || numCores.value < 2) {
-        errCollection.push("You must allocate at least two CPU cores for Windows to run properly");
+        errCollection.push("至少需要分配两个 CPU 核心，Windows 才能正常运行");
     }
 
     if (numCores.value > maxNumCores.value) {
-        errCollection.push("You cannot allocate more CPU cores to Windows than you have available");
+        errCollection.push("无法分配的 CPU 核心数超过可用核心数");
     }
 
     if (!ramGB.value || ramGB.value < MIN_VM_RAM_GB) {
-        errCollection.push(`You must allocate at least ${MIN_VM_RAM_GB} GB of RAM for Windows to run properly`);
+        errCollection.push(`至少需要分配 ${MIN_VM_RAM_GB} GB 内存，Windows 才能正常运行`);
     }
 
     if (ramGB.value > maxRamGB.value) {
-        errCollection.push("You cannot allocate more RAM to Windows than you have available");
+        errCollection.push("无法分配超过可用大小的内存");
     }
 
     return errCollection;
@@ -653,7 +648,7 @@ const errors = computed(() => {
 const warnings = computed(() => {
     if (ramGB.value >= MIN_VM_RAM_GB && ramGB.value < RECOMMENDED_VM_RAM_GB) {
         return [
-            `Allocating less than the recommended ${RECOMMENDED_VM_RAM_GB} GB of RAM may limit Windows performance`,
+            `分配低于建议值 ${RECOMMENDED_VM_RAM_GB} GB 的内存可能会限制 Windows 性能`,
         ];
     }
 
