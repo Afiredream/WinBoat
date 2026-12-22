@@ -5,11 +5,58 @@ on:
     push:
         branches:
             - 定制
-        tags:
-            - "v*"
+        paths:
+            - package.json
     workflow_dispatch:
 jobs:
+    check-version:
+        runs-on: ubuntu-22.04
+        outputs:
+            release: ${{ steps.version.outputs.release }}
+            tag: ${{ steps.version.outputs.tag }}
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0
+            - name: Compare version with previous commit
+              id: version
+              shell: bash
+              run: |
+                  TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+                  PREV_VERSION="${TAG#v}"
+                  CUR_VERSION=$(node -e "const p=require('./package.json'); process.stdout.write(p.version || '')")
+                  echo "Previous version: ${PREV_VERSION:-<none>}"
+                  echo "Current version: ${CUR_VERSION}"
+                  if [ -z "$PREV_VERSION" ]; then
+                    echo "release=false" >> "$GITHUB_OUTPUT"
+                  elif [ "$(printf '%s\n' "$PREV_VERSION" "$CUR_VERSION" | sort -V | tail -n 1)" = "$CUR_VERSION" ] && [ "$PREV_VERSION" != "$CUR_VERSION" ]; then
+                    echo "release=true" >> "$GITHUB_OUTPUT"
+                    echo "tag=v${CUR_VERSION}" >> "$GITHUB_OUTPUT"
+                    echo "Version increased: ${PREV_VERSION} -> ${CUR_VERSION}"
+                  else
+                    echo "release=false" >> "$GITHUB_OUTPUT"
+                    echo "Version did not increase, skipping release"
+                  fi
+    create-tag:
+        needs: check-version
+        if: needs.check-version.outputs.release == 'true'
+        runs-on: ubuntu-22.04
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v6
+            - name: Create and push tag
+              env:
+                  TAG: ${{ needs.check-version.outputs.tag }}
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git tag "${TAG}"
+                  git push origin "refs/tags/${TAG}"
     build:
+        needs: check-version
+        if: needs.check-version.outputs.release == 'true'
         runs-on: ubuntu-22.04
         steps:
             - name: Checkout code
@@ -55,8 +102,9 @@ jobs:
                   path: dist/*x86_64.AppImage
                   if-no-files-found: ignore
     release:
+        needs: [check-version, create-tag, build]
+        if: needs.check-version.outputs.release == 'true'
         runs-on: ubuntu-22.04
-        if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
         steps:
             - name: Checkout code
               uses: actions/checkout@v6
@@ -90,6 +138,7 @@ jobs:
             - name: Create GitHub Release
               uses: softprops/action-gh-release@v3
               with:
+                  tag_name: ${{ needs.check-version.outputs.tag }}
                   files: dist/*.AppImage
                   draft: false
                   prerelease: false
